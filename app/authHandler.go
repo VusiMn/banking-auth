@@ -2,8 +2,8 @@ package app
 
 import (
 	"encoding/json"
-	"github.com/ashishjuyal/banking-auth/dto"
-	"github.com/ashishjuyal/banking-auth/service"
+	"github.com/VusiMn/banking-auth/dto"
+	"github.com/VusiMn/banking-auth/service"
 	"github.com/ashishjuyal/banking-lib/logger"
 	"net/http"
 )

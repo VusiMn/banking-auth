@@ -1,3 +1,23 @@
 .idea/
 *.iml
 banking-auth
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Generated files
+.DS_Store
+.vscode/
+/bin/
+/build/
+/dist/
+*.exe
+*.out
+*.test
+coverage.html

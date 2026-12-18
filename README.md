@@ -1,6 +1,8 @@
 # banking-auth
 
-##### Run `./start.sh` to download the dependencies and run the the application
+This repository contains the banking authorization API and is maintained separately from the [banking API](https://github.com/VusiMn/banking).
+
+##### Run `./start.sh` to download the dependencies and run the application
 
 To run the application, you have to define the environment variables, default values of the variables are defined inside `start.sh`
 
