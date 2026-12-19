@@ -5,7 +5,7 @@ import (
 
 	"github.com/VusiMn/banking-auth/domain"
 	"github.com/VusiMn/banking-auth/dto"
-	"github.com/dgrijalva/jwt-go"
+	"github.com/golang-jwt/jwt/v4"
 	"github.com/vusimn/banking-lib/errs"
 	"github.com/vusimn/banking-lib/logger"
 )
@@ -99,7 +99,7 @@ func (s DefaultAuthService) Verify(urlParams map[string]string) *errs.AppError {
 func jwtTokenFromString(tokenString string) (*jwt.Token, error) {
 	token, err := jwt.ParseWithClaims(tokenString, &domain.AccessTokenClaims{}, func(token *jwt.Token) (interface{}, error) {
 		return []byte(domain.HMAC_SAMPLE_SECRET), nil
-	})
+	}, jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}))
 	if err != nil {
 		logger.Error("Error while parsing token: " + err.Error())
 		return nil, err

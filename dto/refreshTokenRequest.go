@@ -3,7 +3,7 @@ package dto
 import (
 	"errors"
 	"github.com/VusiMn/banking-auth/domain"
-	"github.com/dgrijalva/jwt-go"
+	"github.com/golang-jwt/jwt/v4"
 )
 
 type RefreshTokenRequest struct {
@@ -17,7 +17,7 @@ func (r RefreshTokenRequest) IsAccessTokenValid() *jwt.ValidationError {
 	// 2. valid token but expired
 	_, err := jwt.Parse(r.AccessToken, func(token *jwt.Token) (interface{}, error) {
 		return []byte(domain.HMAC_SAMPLE_SECRET), nil
-	})
+	}, jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}))
 	if err != nil {
 		var vErr *jwt.ValidationError
 		if errors.As(err, &vErr) {

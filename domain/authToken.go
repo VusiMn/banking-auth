@@ -1,7 +1,7 @@
 package domain
 
 import (
-	"github.com/dgrijalva/jwt-go"
+	"github.com/golang-jwt/jwt/v4"
 	"github.com/vusimn/banking-lib/errs"
 	"github.com/vusimn/banking-lib/logger"
 )
@@ -39,7 +39,7 @@ func NewAuthToken(claims AccessTokenClaims) AuthToken {
 func NewAccessTokenFromRefreshToken(refreshToken string) (string, *errs.AppError) {
 	token, err := jwt.ParseWithClaims(refreshToken, &RefreshTokenClaims{}, func(token *jwt.Token) (interface{}, error) {
 		return []byte(HMAC_SAMPLE_SECRET), nil
-	})
+	}, jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}))
 	if err != nil {
 		return "", errs.NewAuthenticationError("invalid or expired refresh token")
 	}
