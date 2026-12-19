@@ -5,9 +5,9 @@ import (
 
 	"github.com/VusiMn/banking-auth/domain"
 	"github.com/VusiMn/banking-auth/dto"
-	"github.com/ashishjuyal/banking-lib/errs"
-	"github.com/ashishjuyal/banking-lib/logger"
 	"github.com/dgrijalva/jwt-go"
+	"github.com/vusimn/banking-lib/errs"
+	"github.com/vusimn/banking-lib/logger"
 )
 
 type AuthService interface {

@@ -1,9 +1,9 @@
 package domain
 
 import (
-	"github.com/ashishjuyal/banking-lib/errs"
-	"github.com/ashishjuyal/banking-lib/logger"
 	"github.com/dgrijalva/jwt-go"
+	"github.com/vusimn/banking-lib/errs"
+	"github.com/vusimn/banking-lib/logger"
 )
 
 type AuthToken struct {

@@ -2,16 +2,17 @@ package app
 
 import (
 	"fmt"
-	"github.com/VusiMn/banking-auth/domain"
-	"github.com/VusiMn/banking-auth/service"
-	"github.com/ashishjuyal/banking-lib/logger"
-	_ "github.com/go-sql-driver/mysql"
-	"github.com/gorilla/mux"
-	"github.com/jmoiron/sqlx"
 	"log"
 	"net/http"
 	"os"
 	"time"
+
+	"github.com/VusiMn/banking-auth/domain"
+	"github.com/VusiMn/banking-auth/service"
+	_ "github.com/go-sql-driver/mysql"
+	"github.com/gorilla/mux"
+	"github.com/jmoiron/sqlx"
+	"github.com/vusimn/banking-lib/logger"
 )
 
 func Start() {

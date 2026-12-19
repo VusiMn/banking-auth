@@ -2,9 +2,10 @@ package domain
 
 import (
 	"database/sql"
-	"github.com/ashishjuyal/banking-lib/errs"
-	"github.com/ashishjuyal/banking-lib/logger"
+
 	"github.com/jmoiron/sqlx"
+	"github.com/vusimn/banking-lib/errs"
+	"github.com/vusimn/banking-lib/logger"
 )
 
 type AuthRepository interface {
